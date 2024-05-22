@@ -1,32 +1,21 @@
-include:
-  - template: Terraform/Base.gitlab-ci.yml  # https://gitlab.com/gitlab-org/gitlab/blob/master/lib/gitlab/ci/templates/Terraform/Base.gitlab-ci.yml
-  - template: Jobs/SAST-IaC.gitlab-ci.yml   # https://gitlab.com/gitlab-org/gitlab/blob/master/lib/gitlab/ci/templates/Jobs/SAST-IaC.gitlab-ci.yml
-
+image: hashicorp/terraform:latest
 stages:
-  - validate
-  - test
-  - build
+  - validate 
+  - init
+  - plan
   - deploy
-  - cleanup
 
-fmt:
-  extends: .terraform:fmt
-  needs: []
+terraform-validate:
+  stage: validate
+  script:
+    - terraform validate
 
-validate:
-  extends: .terraform:validate
-  needs: []
+terraform-init:
+  stage: init
+  script:
+    - terraform init
 
-# build:
-#   extends: .terraform:build
-#   environment:
-#     name: $TF_STATE_NAME
-#     action: prepare
-
-# deploy:
-#   extends: .terraform:deploy
-#   dependencies:
-#     - build
-#   environment:
-#     name: $TF_STATE_NAME
-#     action: start
+terraform-plan:
+  stage: plan
+  script:
+    - terraform plan
