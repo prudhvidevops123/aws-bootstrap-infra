@@ -5,17 +5,19 @@ stages:
   - plan
   - deploy
 
-terraform-validate:
+terraform_validate:
   stage: validate
+  before_script:
+    - terraform -version
   script:
     - terraform validate
 
-terraform-init:
+terraform_init:
   stage: init
   script:
     - terraform init
 
-terraform-plan:
+terraform_plan:
   stage: plan
   script:
     - terraform plan
