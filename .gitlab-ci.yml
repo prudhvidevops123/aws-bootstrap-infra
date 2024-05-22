@@ -5,6 +5,10 @@ stages:
   - plan
   - deploy
 
+variables:
+  TF_VAR_AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+  TF_VAR_AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+  
 terraform_validate:
   stage: validate
   before_script:
