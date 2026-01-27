@@ -3,18 +3,18 @@ variable "vpc_cidr" {
   description = "vpc cidr block"
 }
 variable "tags" {
-  type        = map(string)
-  default     = {
+  type = map(string)
+  default = {
     Environment = "Test"
-    Created_by     = "Terraform-AWS"
+    Created_by  = "Terraform-AWS"
   }
   description = "Tags to be applied to resources"
 }
 variable "subnet_tags" {
-  type        = map(string)
-  default     = {
+  type = map(string)
+  default = {
     Environment = "Test"
-    Created_by     = "Terraform-AWS"
+    Created_by  = "Terraform-AWS"
   }
   description = "Tags to be applied to resources"
 }

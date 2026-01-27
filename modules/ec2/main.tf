@@ -24,9 +24,9 @@ resource "aws_instance" "web" {
   instance_type = var.aws_instance
   subnet_id     = aws_subnet.main.id
 
-  key_name = data.aws_key_pair.existing.key_name
+  key_name                    = data.aws_key_pair.existing.key_name
   associate_public_ip_address = true
-  vpc_security_group_ids = [aws_security_group.allow_tls.id]
+  vpc_security_group_ids      = [aws_security_group.allow_tls.id]
 
   tags = { Name = "web" }
 }

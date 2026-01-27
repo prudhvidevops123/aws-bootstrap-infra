@@ -1,7 +1,7 @@
 module "vpc" {
   source      = "../modules/vpc"
-  vpc_cidr = "10.0.0.0/16"
-  route = "0.0.0.0/0"
+  vpc_cidr    = "10.0.0.0/16"
+  route       = "0.0.0.0/0"
   subnet_tags = var.subnet_tags
   subnets = {
     public_subnet_1 = {
@@ -16,7 +16,7 @@ module "vpc" {
       availability_zone = "us-east-2a"
       tags = {
         Name = "public-subnet-2"
-      } 
-    }  
+      }
+    }
   }
-}  
+}
