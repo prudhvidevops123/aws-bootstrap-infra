@@ -1,4 +1,4 @@
-module "s3" {
-    source = "../modules/s3"
-    s3bucket_name = "prudhvi-tfc-bukcet"
-}
+module "vpc" {
+  source      = "../modules/vpc"
+  vpc_cidr = var.vpc_cidr
+}  
