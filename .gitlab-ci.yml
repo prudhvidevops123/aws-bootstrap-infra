@@ -11,17 +11,11 @@ variables:
   
 terraform_validate:
   stage: validate
-  before_script:
-    - terraform -version
+  parallel:
+    matrix:
+      - ENV_DIR: ["dev", "stage", "prod"]
   script:
+    - cd $ENV_DIR
+    - terraform fmt -check -recursive
+    - terraform init -backend=false
     - terraform validate
-
-terraform_init:
-  stage: init
-  script:
-    - terraform init
-
-terraform_plan:
-  stage: plan
-  script:
-    - terraform plan
