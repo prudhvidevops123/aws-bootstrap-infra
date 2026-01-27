@@ -13,7 +13,7 @@ module "vpc" {
     },
     public_subnet_2 = {
       cidr_block        = "10.0.2.0/24"
-      availability_zone = "us-east-2a"
+      availability_zone = "us-east-1b"
       tags = {
         Name = "public-subnet-2"
       }
