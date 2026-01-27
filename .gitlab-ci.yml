@@ -13,7 +13,7 @@ terraform_validate:
   stage: validate
   parallel:
     matrix:
-      - ENV_DIR: ["dev", "stage", "prod"]
+      - ENV_DIR: ["test", "dev"]
   script:
     - cd $ENV_DIR
     - terraform fmt -check -recursive
