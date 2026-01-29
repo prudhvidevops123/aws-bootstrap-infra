@@ -7,6 +7,9 @@ stages:
 variables:
   TF_VAR_AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
   TF_VAR_AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+
+include:
+  - component: gitlab.com/components/secret-detection/secret-detection@main  
   
 terraform_validate:
   stage: validate

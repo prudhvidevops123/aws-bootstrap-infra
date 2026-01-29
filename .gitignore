@@ -4,3 +4,11 @@
 .terraform.lock.hcl
 
 *.lock.hcl
+
+.env
+helm-outputs/
+values-secrets.yaml
+secret*.yml
+secret*.yaml
+secrets*.yml
+secrets*.yaml
