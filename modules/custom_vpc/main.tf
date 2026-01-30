@@ -1,4 +1,4 @@
-module "vpc" {
+module "custom_vpc" {
   source = "terraform-aws-modules/vpc/aws"
 
   name = var.name
@@ -12,4 +12,8 @@ module "vpc" {
   enable_vpn_gateway = var.enable_vpn_gateway
   
   tags = var.tags
+}
+output "vpc_id" {
+  description = "VPC ID created by the VPC module"
+  value       = module.custom_vpc.vpc_id
 }
