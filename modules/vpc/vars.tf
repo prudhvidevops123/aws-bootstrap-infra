@@ -1,33 +1,35 @@
-variable "vpc_cidr" {
-  type        = string
-  description = "vpc cidr block"
+variable name {
+    description = "The name of the VPC"
+    type        = string
 }
-variable "tags" {
-  type = map(string)
-  default = {
-    Environment = "Test"
-    Created_by  = "Terraform-AWS"
-  }
-  description = "Tags to be applied to resources"
+variable cidr {
+    description = "The CIDR block for the VPC"
+    type        = string
 }
-variable "subnet_tags" {
-  type = map(string)
-  default = {
-    Environment = "Test"
-    Created_by  = "Terraform-AWS"
-  }
-  description = "Tags to be applied to resources"
+variable azs {
+    description = "A list of availability zones"
+    type        = list(string)
 }
-variable "subnets" {
-  description = "Map of subnets to create"
-  type = map(object({
-    cidr_block        = string
-    availability_zone = optional(string)
-    tags              = optional(map(string), {})
-  }))
+variable private_subnets {
+    description = "A list of private subnet CIDR blocks"
+    type        = list(string)
+}
+variable public_subnets {
+    description = "A list of public subnet CIDR blocks"
+    type        = list(string)
+}
+variable enable_nat_gateway {
+    description = "Enable NAT Gateway"
+    type        = bool
+    default     = false
+}
+variable enable_vpn_gateway {
+    description = "Enable VPN Gateway"
+    type        = bool
+    default     = false
+}
+variable tags {
+    description = "A map of tags to assign to the VPC"
+    type        = map(string)
 }
 
-variable "route" {
-  type        = string
-  description = "Route CIDR block"
-}

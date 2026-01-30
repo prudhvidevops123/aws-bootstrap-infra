@@ -1,3 +1,4 @@
-output "subnet_ids" {
-  value = { for k, s in aws_subnet.this : k => s.id }
+output "vpc_id" {
+  description = "VPC ID created by the VPC module"
+  value       = module.vpc.vpc_id
 }
