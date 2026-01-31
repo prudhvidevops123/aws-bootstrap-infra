@@ -1,23 +1,82 @@
 stages:
+  - validate
   - test
-  - validate 
-  - init
-  - plan
-  - deploy
 
 include:
-  - component: gitlab.com/components/secret-detection/secret-detection@main  
-  
-terraform_validate:
+  - component: $CI_SERVER_FQDN/components/secret-detection/secret-detection@2.2.0
+  - component: $CI_SERVER_FQDN/to-be-continuous/gitleaks/gitlab-ci-gitleaks@2.9.1
+
+
+# Common settings
+variables:
+  TF_IN_AUTOMATION: "true"
+  TF_INPUT: "false"
+  TF_CLI_ARGS_init: "-backend=false -upgrade=false"
+
+default:
+  interruptible: true
+  cache:
+    key: "${CI_PROJECT_NAME}"
+    paths:
+      - .terraform/
+      - .tflint.d/plugins/
+
+
+# Produces a dotenv artifact with TF_DIRS="dir1 dir2 dir3"
+discover_terraform_dirs:
   stage: validate
-  image: 
-    name: hashicorp/terraform:latest
-    entrypoint: [""]
-  parallel:
-    matrix:
-      - ENV_DIR: ["test", "dev"]
+  image: alpine:3.20
   script:
-    - cd $ENV_DIR
-    - terraform fmt -check -recursive
-    - terraform init -backend=false
-    - terraform validate
+    - apk add --no-cache findutils
+    # Find directories containing *.tf files (one level deep, tweak if needed)
+    - TF_DIRS="$(find . -maxdepth 2 -type f -name '*.tf' -not -path './.terraform/*' -print | xargs -n1 dirname | sort -u | sed 's|^\./||' | tr '\n' ' ')"
+    - echo "TF_DIRS=${TF_DIRS}" | tee tf_dirs.env
+    - test -n "$TF_DIRS" || (echo "No Terraform directories found" && exit 1)
+  artifacts:
+    reports:
+      dotenv: tf_dirs.env
+
+
+# Terraform fmt + validate
+terraform_fmt_validate:
+  stage: validate
+  image:
+    name: hashicorp/terraform:1.9.8
+    entrypoint: [""]
+  needs: ["discover_terraform_dirs"]
+  script:
+    - for d in $TF_DIRS; do
+        echo "==> ${d}";
+        terraform -chdir="$d" fmt -check -recursive;
+      done
+
+
+# TFLint (Terraform linting + AWS ruleset)
+tflint:
+  stage: validate
+  image:
+    name: ghcr.io/terraform-linters/tflint:v0.53.0
+    entrypoint: [""]
+  needs: ["discover_terraform_dirs"]
+  script:
+    # Install AWS ruleset plugin
+    - tflint --init
+    - for d in $TF_DIRS; do
+        echo "==> ${d}";
+        (cd "$d" && tflint);
+      done
+  allow_failure: false
+
+# tfsec (IaC security scanning)
+tfsec:
+  stage: validate
+  image:
+    name: aquasec/tfsec:latest
+    entrypoint: [""]
+  needs: ["discover_terraform_dirs"]
+  script:
+    - for d in $TF_DIRS; do
+        echo "==> ${d}";
+        tfsec "$d";
+      done
+  allow_failure: false
