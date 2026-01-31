@@ -1,7 +1,8 @@
 module "bootstrap_vpc" {
-  source = "git::ssh://git@gitlab.com/firstgroup365/infra/aws-terraform-modules.git//custom_vpc?ref=1.0.0"
-
-
+#SSH  #source = "git::ssh://git@gitlab.com/firstgroup365/infra/aws-terraform-modules.git//custom_vpc?ref=1.0.0"
+  
+  source = "git::https://gitlab.com/firstgroup365/infra/aws-terraform-modules.git//custom_vpc?ref=1.0.0"
+  
   name = "eks-vpc-terraform-01"
   cidr = "10.0.0.0/16"
 
