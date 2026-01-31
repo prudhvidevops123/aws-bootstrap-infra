@@ -1,7 +1,6 @@
 module "bootstrap_vpc" {
-  source = "git::ssh://git@gitlab.com/firstgroup365/infra/aws-terraform-modules.git//custom_vpc?ref=1.0.0"
-  
-  name = "eks-vpc-terraform-01"
+  source = "git::ssh://git@gitlab.com/firstgroup365/infra/aws-terraform-modules.git//custom_vpc?ref=1.1.0"  
+  name = "vpc-terraform-01"
   cidr = "10.0.0.0/16"
 
   azs             = ["us-east-1a", "us-east-1b", "us-east-1c"]
@@ -15,9 +14,4 @@ module "bootstrap_vpc" {
     Terraform = "true"
     Environment = "dev"
   }
-}
-output "vpc_id" {
-  description = "VPC ID created by the VPC module"
-  value       = module.bootstrap_vpc.vpc_id
-  sensitive   = false
 }
