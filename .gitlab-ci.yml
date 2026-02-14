@@ -1,27 +1,12 @@
-image: hashicorp/terraform:latest
 stages:
-  - validate 
-  - init
-  - plan
-  - deploy
-
-variables:
-  TF_VAR_AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
-  TF_VAR_AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+  - test
+  - validate
+  - release
   
-terraform_validate:
-  stage: validate
-  before_script:
-    - terraform -version
-  script:
-    - terraform validate
-
-terraform_init:
-  stage: init
-  script:
-    - terraform init
-
-terraform_plan:
-  stage: plan
-  script:
-    - terraform plan
+include:
+  - project: 'firstgroup365/devops/ci-modules'
+    ref: main
+    file: 
+      - 'secret-detection/base.yml'
+      - 'terraform/base.yml'  
+      - 'release/base.yml'
